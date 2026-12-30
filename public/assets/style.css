@@ -11,7 +11,7 @@
 :root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-:root:not([data-js]) :is(.tools-bar, .filters, .copy, #still, #more) { display: none; }
+:root:not([data-js]) :is(.tools-bar button, .filters, .copy, #still, #more) { display: none; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Ubuntu Sans", sans-serif; overflow-wrap: break-word; }
 .wrap { width: min(1180px, 100% - 2.25rem); margin-inline: auto; }
 a { color: var(--accent); text-underline-offset: .2em; }
@@ -83,8 +83,9 @@ blockquote { margin: 2.25rem 0; padding-left: 1.1rem; border-left: 3px solid var
 
 /* header buttons */
 .tools-bar { display: flex; gap: .4rem; }
-.tools-bar button { display: flex; align-items: center; gap: .5rem; min-height: 40px; padding: 0 .65rem; border: 1px solid rgb(255 255 255 / .2); border-radius: 8px; background: rgb(255 255 255 / .07); color: var(--on-ink-2); cursor: pointer; }
-.tools-bar button:hover { background: rgb(255 255 255 / .16); color: var(--on-ink); }
+.tools-bar :is(a, button) { display: flex; align-items: center; gap: .5rem; min-height: 40px; padding: 0 .65rem; border: 1px solid rgb(255 255 255 / .2); border-radius: 8px; background: rgb(255 255 255 / .07); color: var(--on-ink-2); cursor: pointer; }
+.tools-bar :is(a, button):hover { background: rgb(255 255 255 / .16); color: var(--on-ink); }
+.gh { fill: currentColor; }
 kbd { font: .75rem var(--mono); }
 .i { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .moon { display: none; }
@@ -161,7 +162,6 @@ dialog::backdrop { background: rgb(8 12 15 / .7); }
 .need .go { margin-top: .9rem; color: var(--accent) !important; font-weight: 650; }
 .profile { display: flex; align-items: flex-start; }
 .profile .logo { flex: none; margin: 1.2rem 0 0 1.2rem; }
-.pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 24rem)); }
 .identity { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .identity div { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr; gap: .2rem 1rem; padding: .7rem 1.2rem; border-top: 1px solid var(--line); } .identity div:first-child { border: 0; }
 .identity dt { color: var(--muted); } .identity dd { margin: 0; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
@@ -172,4 +172,4 @@ dialog::backdrop { background: rgb(8 12 15 / .7); }
 .benefit h2 { margin: 0 0 .3rem; font-size: 1rem; color: var(--accent); } .benefit p { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
 .more { text-align: center; margin: 1.5rem 0 0; } @media print { .more { display: none; } #liste > .card { display: block !important; } }
 @media (min-width: 800px) { #liste.top3 { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 640px) { .top .brand { flex: 1; min-width: 0; } .top nav a { padding: .4rem .6rem; font-size: .9375rem; } .top nav ul { flex-wrap: nowrap; } }
+@media (max-width: 640px) { .top .wrap { column-gap: .75rem; } .top .brand { flex: 1; min-width: 0; } .top nav a { padding: .4rem .6rem; font-size: .9375rem; } .top nav ul { flex-wrap: nowrap; } }
