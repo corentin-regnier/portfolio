@@ -11,3 +11,7 @@ updates:
       routine:
         applies-to: version-updates
         patterns: ["*"]
+    # Conventional Commits, checked by .github/workflows/commitlint.yml.
+    commit-message:
+      prefix: chore
+      include: scope

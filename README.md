@@ -34,6 +34,10 @@ uv run --with resvg-py python tools/thumbs.py
 by itself: run the workflow by hand on `main` with "publish" ticked. The job stops if a field is still to fill.
 GitHub Pages must be set to the "GitHub Actions" source first.
 
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), checked by
+`.github/workflows/commitlint.yml`. A change of text in `content/` is a `feat`, `fix` or `docs` commit: `content:` is not
+an accepted type.
+
 ### Security updates
 
 The site has no runtime dependency: only the GitHub Actions of the CI can have a CVE. Dependabot proposes the fix, and

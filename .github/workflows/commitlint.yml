@@ -1,0 +1,37 @@
+name: Commit messages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  commitlint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+      # No package.json in this repository: commitlint is fetched for this job only.
+      - name: Check the new commits
+        env:
+          FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TO: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          commitlint() {
+            npx --yes --ignore-scripts -p @commitlint/cli@21.3.0 -p @commitlint/config-conventional@21.3.0 commitlint "$@"
+          }
+          # After a forced push or on a new branch there is no usable base: check the last commit only.
+          if git cat-file -e "$FROM^{commit}" 2>/dev/null; then
+            commitlint --from "$FROM" --to "$TO" --verbose
+          else
+            commitlint --last --verbose
+          fi
