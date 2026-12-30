@@ -395,7 +395,7 @@ def sre():
 
 def hermes():
     d = Diagram("9-hermes", "Une équipe d'agents IA pour le DevOps",
-                "Les agents préparent, une personne approuve avant chaque action")
+                "Aujourd'hui, les agents proposent. La cible : agir seuls sur les tâches fiables")
     for i, (title, line) in enumerate([("Demande", "Un message suffit"), ("Planification", "Tâche régulière"),
                                        ("Événement", "Alerte ou pipeline")]):
         d.box(60, 255 + i * 145, 250, 110, title, [line])
@@ -406,16 +406,17 @@ def hermes():
                                        ("Diagnostic", "Journaux et état")]):
         d.box(750, 255 + i * 145, 340, 110, title, [line])
         d.arrow((630, 310 + i * 145), (750, 310 + i * 145), color=GREEN)
-    d.box(720, 750, 830, 120, "AGENTS.md", ["Règles, limites, façon de travailler"], AMBER)
+    d.box(720, 750, 400, 110, "AGENTS.md", ["Règles, limites, façon de travailler"], AMBER)
     d.arrow((920, 750), (920, 690), color=AMBER)
     d.zone(1220, 190, 330, 500, "LLM GATEWAY (LITELLM)", GREEN)
     for i, (title, line) in enumerate([("Accès", "Un seul point d'entrée"), ("Suivi", "Usage visible"),
                                        ("Modèles", "Interchangeables")]):
         d.box(1245, 255 + i * 145, 280, 110, title, [line], GREEN)
     d.arrow((1120, 455), (1220, 455), color=GREEN)
-    d.box(400, 750, 230, 120, "Proposition", ["Correctif ou", "demande de fusion"])
-    d.box(60, 750, 290, 120, "Approbation humaine", ["Une personne valide,", "puis l'action est lancée"], AMBER)
-    d.arrow((400, 810), (350, 810), color=AMBER)
+    d.box(60, 750, 570, 110, "Aujourd'hui : proposition", ["Une personne relit, décide et applique"], AMBER)
+    d.box(1220, 750, 330, 110, "Cible : action directe", ["Tâches jugées fiables"], GREEN)
+    d.arrow((1120, 620), (1170, 620), (1170, 805), (1220, 805), color=GREEN, dash=True)
+    d.text(1550, 905, "Flèche en pointillés : la cible, pas encore active", 21, AMBER, True, "end")
     d.arrow((515, 655), (515, 750), color=AMBER)
     d.save()
 

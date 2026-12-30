@@ -215,7 +215,7 @@ page("index.html", f"{NAME} | Architecte cloud et DevOps freelance",
 <ul class="grid">
 <li class="panel"><h3>Des économies</h3><p>Je cherche ce qui pèse dans la facture : machines à moitié vides, stockage oublié, tailles mal choisies. Puis je classe les actions par gain, effort et risque.</p></li>
 <li class="panel"><h3>De la sécurité</h3><p>Privé par défaut, droits limités, secrets protégés, images figées par empreinte. Les règles sont écrites dans le code.</p></li>
-<li class="panel"><h3>Une IA cadrée</h3><p>J'utilise des agents IA pour automatiser des tâches techniques, avec des règles et des accès limités. L'agent prépare, une personne approuve.</p></li>
+<li class="panel"><h3>Une IA cadrée</h3><p>J'utilise des agents IA pour automatiser des tâches techniques, avec des règles et des accès limités. Aujourd'hui, l'agent propose et une personne décide.</p></li>
 </ul>
 </section>
 <section aria-labelledby="projets">
