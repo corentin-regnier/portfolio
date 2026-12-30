@@ -3,7 +3,7 @@ title: Un cloud français en plus d'Azure
 status: En service, en préproduction
 theme: Cloud
 benefit: Vous pouvez choisir un hébergeur français, avec des données en Europe, et comparer son prix à celui d'Azure.
-summary: Scaleway en plus d'Azure, avec un modèle réutilisable. Coût estimé 28 % plus bas pour un environnement de petite taille, au tarif public sans réservation.
+summary: Scaleway en plus d'Azure, avec un modèle réutilisable.
 alt: Le client choisit entre un cloud français et un hyperscaler. Un modèle commun, avec OpenTofu, Terragrunt, Ansible, GitLab CI/CD et FluxCD, prépare le déploiement. Une personne le valide, puis il part chez Scaleway. Azure reste proposé.
 quote: Le bon cloud, c'est celui qui répond au besoin du client.
 tools: Scaleway, OpenTofu, Terragrunt, Ansible, Kubernetes, FluxCD, GitLab CI/CD
@@ -34,6 +34,6 @@ Deux environnements de préproduction en service. Le second a réutilisé le mod
 
 ## Les chiffres
 - Second environnement monté en 5 jours ouvrés, contre 7 pour le premier, du réseau à l'application. La préparation n'est pas comprise : 9 à 10 jours calendaires à chaque fois.
-- Coût estimé 28 % plus bas que sur Azure (petite taille, même capacité, tarifs publics de décembre 2026, sans réservation). Avec une réservation de 3 ans, Azure est moins cher.
+- Coût estimé 28 % plus bas que sur Azure (petite taille, même capacité, tarifs publics de décembre 2026, sans réservation). En taille moyenne, ou avec une réservation de 3 ans, Azure est moins cher.
 - Une dizaine de briques OpenTofu, sur deux environnements
 - Une dizaine de rôles Ansible pour la machine de déploiement

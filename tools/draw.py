@@ -37,7 +37,7 @@ KPIS = {
                 ("Moins de stockage", "partages inutiles supprimés")],
     "2-ia": [("Plus de 150 cas", "de test sur le garde-fou"), ("Plus de 15", "procédures partagées entre équipes"),
              ("2 assistants", "une seule source")],
-    "3-scaleway": [("-28 % estimés", "petite taille, sans réservation"), ("2 clouds au choix", "Scaleway ou Azure"),
+    "3-scaleway": [("Modèle réutilisé", "pour le second environnement"), ("2 clouds au choix", "Scaleway ou Azure"),
                    ("Hébergé en Europe", "par un fournisseur français")],
     "10-livraison": [("Des modèles prêts", "conçus et validés en amont"), ("Une dizaine", "de contrôles de sécurité et conformité"),
                      ("Une vingtaine", "de dépôts sur le même pipeline")],
@@ -45,7 +45,7 @@ KPIS = {
                  ("5 versions en 1 jour", "rattrapées sur tous les clusters")],
     "5-cve": [("4 CVE critiques", "Apache, nginx, PHP : en 1 mois"), ("Dès le lendemain", "PHP2Shell : 1ers correctifs en prod"),
               ("2 analyses / jour", "du lundi au vendredi")],
-    "6-azure": [("Environ -45 %", "de trafic public, un cluster Retail"), ("Plus de 10 règles", "écrites sur mesure, en équipe"),
+    "6-azure": [("Plus de 10", "abonnements gérés dans le code"), ("Plus de 10 règles", "écrites sur mesure, en équipe"),
                 ("Privé par défaut", "un accès public se justifie")],
     "7-airgap": [("1 fichier, 10 choix", "pour décrire chaque client"), ("6 scénarios", "sur 3 distributions Linux"),
                  ("5 à 15 min", "par scénario complet en test")],
@@ -300,6 +300,7 @@ def cves():
     d.arrow((1120, 295), (1210, 295), color=GREEN)
     d.arrow((1120, 655), (1210, 655), color=GREEN)
     d.text(60, 850, "En rouge : le circuit court des CVE critiques", 23, RED, True, "start")
+    d.text(60, 925, "Les chiffres ci-dessous : aujourd'hui, sans la fusion automatique", 23, INK, True, "start")
     d.save()
 
 
