@@ -33,7 +33,7 @@ h1::after { content: ""; display: inline-block; width: .5em; height: .13em; marg
   .card img.shot { transition: scale .5s var(--ease); } .card:hover img.shot { scale: 1.05; }
 }
 .button { transition: transform .15s var(--ease), background .15s; } .button:hover { transform: translateY(-2px); } .button:active, .tools-bar button:active, .filters button:active, .copy:active { transform: scale(.95); }
-.go { transition: translate .25s var(--ease); } .card:hover .go { translate: 6px; }
+.go { transition: translate .25s var(--ease); pointer-events: none; } .card:hover .go { translate: 6px; }
 .photo { transition: rotate .4s var(--ease), scale .4s var(--ease); } .photo:hover { rotate: -2deg; scale: 1.03; }
 #theme .i { transition: rotate .5s var(--ease); } #theme:hover .i { rotate: 40deg; }
 .spark { position: fixed; z-index: 60; width: 12px; height: 4px; margin: -2px 0 0 -6px; border-radius: 2px; background: var(--accent); pointer-events: none; }
