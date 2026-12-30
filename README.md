@@ -37,7 +37,7 @@ GitHub Pages must be set to the "GitHub Actions" source first.
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), checked by
 `.github/workflows/commitlint.yml`. A change of text in `content/` is a `feat`, `fix` or `docs` commit: `content:` is not
 an accepted type.
-The check downloads commitlint with `pnpm dlx` (pnpm comes from Corepack), in versions pinned in the workflow: no bot updates it and its own
+The check downloads commitlint with `pnpm dlx` (pnpm itself is installed with `npm`), in versions pinned in the workflow: no bot updates it and its own
 dependencies are not locked. That job has a read-only token and no secret.
 
 ### Security updates
