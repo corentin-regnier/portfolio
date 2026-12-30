@@ -1,13 +1,13 @@
 image: 8-agent-sre
 title: Un agent IA SRE dans le cluster
-status: À l'essai, avec approbation humaine
+status: Réalisé, avec approbation humaine
 theme: IA
 benefit: L'objectif : quand un service tombe, un agent cherche la cause et prépare un correctif. Rien ne change sans l'accord d'une personne.
 summary: Un agent IA cherche la cause d'un incident Kubernetes et prépare le correctif. Une personne approuve avant chaque action.
 alt: Une alerte part d'un service du cluster vers l'agent SRE, qui lit les journaux, les métriques et l'état du cluster, puis propose un diagnostic et un correctif. Une personne approuve. Ensuite seulement vient l'action : une commande ciblée, ou un correctif durable dans Git, appliqué par FluxCD.
 quote: À 3 h du matin, je préfère lire « résolu » que fouiller des journaux.
 tools: Kubernetes, FluxCD, OCI, RBAC, LiteLLM (LLM Gateway), Prometheus, Grafana, Vault
-note: L'agent n'agit jamais sans l'accord d'une personne. À l'essai depuis décembre 2026 : je n'ai pas encore de résultats chiffrés à montrer.
+note: L'agent n'agit jamais sans l'accord d'une personne. Je n'ai pas encore de résultats chiffrés à montrer.
 
 ## Le problème
 Pendant un incident, on perd du temps à rassembler les journaux, les métriques et l'état du cluster. Et le remède est parfois une seule commande, à condition de savoir laquelle.
