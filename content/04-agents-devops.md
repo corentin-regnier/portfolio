@@ -1,13 +1,13 @@
 image: 9-hermes
 title: Une équipe d'agents IA pour le DevOps
-status: Réalisé, avec approbation humaine
+status: À l'essai, avec approbation humaine
 theme: IA
 benefit: L'objectif : des vérifications préparées par des agents, qu'une personne relit et approuve.
 summary: Des agents IA spécialisés préparent les vérifications et les mises à jour. Une personne approuve avant chaque action.
 alt: Une demande, une tâche planifiée ou un événement arrive à Hermes, qui choisit un agent spécialisé : dépôts, pipelines ou diagnostic. Des fichiers AGENTS.md fixent les règles et une LLM Gateway donne accès aux modèles. Le résultat est une proposition. Une personne l'approuve avant l'exécution.
 quote: Un agent, ça se cadre comme un nouveau collègue : des règles et des accès limités.
 tools: Hermes, AGENTS.md, LiteLLM (LLM Gateway), GitLab CI/CD, Helm
-note: Les agents n'agissent jamais sans l'accord d'une personne. Je n'ai pas encore de résultats chiffrés à montrer.
+note: Les agents n'agissent jamais sans l'accord d'une personne. À l'essai depuis décembre 2026 : je n'ai pas encore de résultats chiffrés à montrer.
 
 ## Le problème
 Suivre beaucoup de dépôts et d'équipes prend du temps : vérifier les règles, lire les pipelines en échec, préparer les mises à jour. Et un agent sans cadre peut faire n'importe quoi.

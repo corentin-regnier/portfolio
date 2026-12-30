@@ -220,7 +220,7 @@ page("index.html", f"{NAME} | Architecte cloud et DevOps freelance",
 </section>
 <section aria-labelledby="projets">
 <h2 id="projets">Projets</h2>
-<p>J'ai réalisé ces projets en tant que salarié, souvent en équipe. Ce ne sont pas des missions freelance. Chaque page dit ce qui est en service, en prototype ou encore une cible.</p>
+<p>J'ai réalisé ces projets en tant que salarié, souvent en équipe. Ce ne sont pas des missions freelance. Chaque page dit ce qui est en service, à l'essai, en prototype ou encore une cible.</p>
 <div class="filters" role="group" aria-label="Filtrer les projets par thème">{filters}</div>
 <ul class="grid" id="liste" data-top="{FEATURED}">{''.join(map(card, projects))}</ul>
 <p class="more"><button type="button" class="button" id="more">Voir les {len(projects) - FEATURED} autres projets</button></p>
