@@ -20,14 +20,15 @@ jobs:
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
-      # No package.json in this repository: commitlint is fetched for this job only.
+      # No package.json in this repository: pnpm (through Corepack, no third-party action) fetches commitlint.
       - name: Check the new commits
         env:
           FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
           TO: ${{ github.event.pull_request.head.sha || github.sha }}
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
         run: |
           commitlint() {
-            npx --yes --ignore-scripts -p @commitlint/cli@21.3.0 -p @commitlint/config-conventional@21.3.0 commitlint "$@"
+            corepack pnpm --package=@commitlint/cli@21.3.0 --package=@commitlint/config-conventional@21.3.0 dlx commitlint "$@"
           }
           # After a forced push or on a new branch there is no usable base: check the last commit only.
           if git cat-file -e "$FROM^{commit}" 2>/dev/null; then
