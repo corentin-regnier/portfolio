@@ -12,7 +12,7 @@ SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 NAME = "Corentin REGNIER"
 
 
-ORIGIN = "https://corentin-regnier.github.io"  # link previews need absolute addresses
+ORIGIN = "https://corentinregnier.fr"  # link previews need absolute addresses
 
 
 def nbsp(html):
