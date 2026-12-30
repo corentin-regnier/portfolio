@@ -1,6 +1,6 @@
 image: 1-couts
 title: Jouer à Tetris avec des clusters Kubernetes
-search: Réduire les coûts Kubernetes sur Azure
+search: Facture Azure allégée et clusters Kubernetes resserrés
 status: Réalisé
 theme: Économies
 benefit: Moins de stockage inutile, et des machines mieux remplies.

@@ -1,6 +1,6 @@
 image: 10-livraison
 title: Un socle commun pour déployer en sécurité
-search: Déploiement Terraform encadré et sécurisé
+search: Déploiement OpenTofu et Terragrunt encadré et sécurisé
 status: En service, travail d'équipe
 theme: Sécurité
 benefit: Une fois le socle construit, vos équipes déploient elles-mêmes. Des contrôles automatiques et une relecture du plan précèdent chaque déploiement.
