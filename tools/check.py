@@ -26,12 +26,12 @@ class Page(HTMLParser):
         self.h1 += tag == "h1"
         if tag == "img" and "alt" not in attrs:
             self.error(f"image without alt: {attrs.get('src')}")
-        if tag == "script" and "src" not in attrs or "style" in attrs:
+        if tag == "script" and "src" not in attrs and attrs.get("type") != "application/ld+json" or "style" in attrs:
             self.error(f"inline script or style, blocked by the security policy: <{tag}>")
         if tag in ("iframe", "form"):
             self.error(f"<{tag}> is not allowed")
         for name in ("href", "src"):
-            if name in attrs:
+            if name in attrs and attrs.get("rel") != "canonical":
                 self.links.append(attrs[name])
                 if urlsplit(attrs[name]).scheme and tag != "a":
                     self.error(f"external resource: {attrs[name]}")

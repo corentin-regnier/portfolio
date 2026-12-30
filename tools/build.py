@@ -60,8 +60,21 @@ def icon(path, name=""):
     return f'<svg class="i {name}" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="{path}"/></svg>'
 
 
-def page(path, title, description, main, current="", image="partage"):
+def address(path):
+    return f'{ORIGIN}{SITE["path"]}{"" if path == "index.html" else path}'
+
+
+def structured(data):
+    """Data for search engines. Not executed, so the security policy lets it through."""
+    return ('<script type="application/ld+json">'
+            + json.dumps({"@context": "https://schema.org"} | data, ensure_ascii=False).replace("<", "\\u003c") + "</script>")
+
+
+def page(path, title, description, main, current="", image="partage", data=None):
     up = SITE["path"] if path == "404.html" else "../" * path.count("/")
+    # The error page must not be listed by search engines.
+    seo = ('<meta name="robots" content="noindex">' if path == "404.html"
+           else f'<link rel="canonical" href="{address(path)}">') + ("\n" + structured(data) if data else "")
     links = [("index.html#projets", "Projets", "projets"), ("index.html#services", "Services", "services"),
              ("contact.html", "Contact", "contact")]
     nav = "".join(f'<li><a href="{up}{href}"{" aria-current=page" if key == current else ""}>{label}</a></li>'
@@ -77,7 +90,10 @@ def page(path, title, description, main, current="", image="partage"):
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{ORIGIN}{SITE["path"]}{"" if path == "index.html" else path}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="{NAME}">
+{seo}
+<meta property="og:url" content="{address(path)}">
 <meta property="og:image" content="{ORIGIN}{SITE["path"]}assets/{image}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="{630 if image == "partage" else 800}">
@@ -195,6 +211,10 @@ filters = ('<button type="button" aria-pressed="true" data-theme="top">À la une
     f'<button type="button" aria-pressed="false" data-theme="{escape(t)}">{escape(t)} <small>{sum(p["theme"] == t for p in projects)}</small></button>'
     for t in themes)
 
+PERSON = {"@type": "Person", "name": NAME, "jobTitle": "Architecte cloud et DevOps freelance", "url": address("index.html"),
+          "image": address("assets/photo.jpg"), "email": f"mailto:{SITE['email']}",
+          "knowsAbout": ["Azure", "Scaleway", "Kubernetes", "Terraform", "DevOps", "GitOps", "FinOps", "Sécurité cloud", "Agents IA"],
+          "sameAs": [SITE[k] for k in ("linkedin", "malt") if SITE[k]]}
 page("index.html", f"{NAME} | Architecte cloud et DevOps freelance",
      "Architecte cloud et DevOps freelance : facture cloud, sécurité, Kubernetes et agents IA. À distance et autour de Perpignan.",
      f"""<section class="hero">
@@ -246,7 +266,7 @@ page("index.html", f"{NAME} | Architecte cloud et DevOps freelance",
 <li>Je travaille à distance partout en France, et sur site autour de Perpignan.</li>
 </ul>
 <p><a class="button" href="contact.html">Me contacter</a></p>
-</section>""")
+</section>""", data=PERSON)
 
 email = escape(SITE["email"])
 # One ready-made message per need: the visitor only fills in the blanks, in their own mail application.
@@ -344,6 +364,11 @@ items += [{"label": label, "hint": "Page", "url": url} for label, url in (
     ("Mentions légales", "mentions-legales.html"))]
 (OUT / "assets/recherche.json").write_text(json.dumps({"email": SITE["email"], "items": items}, ensure_ascii=False),
                                           encoding="utf-8")
+
+listed = ["index.html", "contact.html", "mentions-legales.html"] + [f"projets/{p['slug']}.html" for p in projects]
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                + "".join(f"<url><loc>{address(p)}</loc></url>\n" for p in listed) + "</urlset>\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {address('sitemap.xml')}\n", encoding="utf-8")
 
 todo = sum(f.read_text(encoding="utf-8").count("[à compléter") for f in OUT.rglob("*.html"))
 print(f"{len(projects)} projects, {todo} field(s) left to fill before publishing")
