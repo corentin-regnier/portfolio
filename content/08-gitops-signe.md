@@ -2,7 +2,7 @@ image: 4-gitops
 title: Gitless GitOps : des artefacts OCI à la place de Git
 status: GitOps en service, gitless signé en cible
 theme: Sécurité
-benefit: Vos équipes travaillent dans Git, vos clusters n'en dépendent plus. À terme, une version qui ne vient pas de votre chaîne de livraison sera refusée.
+benefit: Vos équipes travaillent dans Git. À terme, vos clusters n'en dépendent plus et refusent toute version qui ne vient pas de votre chaîne de livraison.
 summary: Plusieurs clusters pilotés depuis un seul dépôt avec FluxCD. La cible, le gitless GitOps : le cluster ne lit plus Git, mais des artefacts OCI signés.
 alt: Architecture cible. Un changement est contrôlé et relu dans Git. Le pipeline construit un artefact, le signe et le publie dans un registre OCI. En développement, recette et production, FluxCD vérifie la signature avant d'appliquer. Un artefact inconnu est refusé.
 quote: Mon objectif : pas de signature, pas de déploiement.
