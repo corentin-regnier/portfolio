@@ -146,7 +146,7 @@ const toc = $$('.toc a');
 if (toc.length) {
   const heads = toc.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
   // Near the end of the page a section cannot reach the top: the one picked stays current until the reader moves.
-  const fromHash = () => heads.findIndex((h) => h.id === decodeURIComponent(location.hash.slice(1)));
+  const fromHash = () => toc.findIndex((a) => a.hash === location.hash);
   // After a reload or a return to the page, the browser restores the scroll position: the hash says nothing about it.
   let picked = performance.getEntriesByType('navigation')[0]?.type === 'navigate' ? fromHash() : -1;
   const mark = () => {
