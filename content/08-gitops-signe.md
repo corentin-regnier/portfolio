@@ -1,5 +1,6 @@
 image: 4-gitops
 title: Gitless GitOps : des artefacts OCI à la place de Git
+search: Gitless GitOps avec FluxCD et artefacts OCI
 status: En service, signature en cible
 theme: Sécurité
 benefit: Vos équipes travaillent dans Git. À terme, vos clusters n'en dépendent plus et refusent toute version qui ne vient pas de votre chaîne de livraison.

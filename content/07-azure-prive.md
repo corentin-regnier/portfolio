@@ -1,5 +1,6 @@
 image: 6-azure
 title: Un socle Azure privé par défaut
+search: Azure privé par défaut avec Terraform
 status: En service, travail d'équipe
 theme: Sécurité
 benefit: Un accès public demande une exception justifiée, et des budgets alertent en cas de dépassement.

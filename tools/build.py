@@ -183,7 +183,7 @@ for i, p in enumerate(projects):
     toc = "".join(f'<li><a href="#{slug(t)}">{escape(t, False)}</a></li>' for t in titles)
     following = projects[(i + 1) % len(projects)]
     width, height = (int.from_bytes((OUT / f"assets/schemas/{p['image']}.png").read_bytes()[a:a + 4]) for a in (16, 20))
-    page(f"projets/{p['slug']}.html", f"{p['title']} | {NAME}", p["summary"], f"""<div class="progress" aria-hidden="true"></div>
+    page(f"projets/{p['slug']}.html", f"{p['search']} | {NAME}", p["summary"], f"""<div class="progress" aria-hidden="true"></div>
 <article>
 <p><a class="back" href="../index.html#projets">← Tous les projets</a></p>
 <p class="tags"><span>{escape(p['theme'])}</span> <span class="status">{escape(p['status'], False)}</span></p>

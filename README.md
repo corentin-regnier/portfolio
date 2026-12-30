@@ -5,7 +5,7 @@ Static portfolio site in French: plain HTML, CSS and a little JavaScript, no fra
 | Path | Role |
 |---|---|
 | `site.json` | Contact details and legal notice fields. The only place to change the e-mail address. Set `vat` to `null` to remove the VAT line. `path` is the address of the site on its host, used by the 404 page: `/` with a domain name. |
-| `content/*.md` | One file per project. The number sets the order, the first three are featured. |
+| `content/*.md` | One file per project. The number sets the order, the first three are featured. `search` is the page title shown by search engines: plain words a visitor would type, claiming no more than the page does. |
 | `public/assets/` | `style.css` (theme), `motion.css` and `app.js` (animations, search, filter, theme switch), icon, photo, diagrams with their animated layer (`*-flux.svg`), thumbnails |
 | `tools/build.py` | Builds the pages into `public/` (Python 3.11 or later, standard library only). The HTML files are not committed. |
 | `tools/check.py` | Checks links, anchors, alternative texts and external resources |

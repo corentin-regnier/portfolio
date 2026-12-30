@@ -1,5 +1,6 @@
 image: 9-hermes
 title: Une équipe d'agents IA pour le DevOps
+search: Agents IA pour le DevOps
 status: Réalisé, fiabilité en test
 theme: IA
 benefit: L'objectif : des agents qui prennent en charge les vérifications répétitives. Pour l'instant, ils proposent et une personne décide.

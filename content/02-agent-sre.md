@@ -1,5 +1,6 @@
 image: 8-agent-sre
 title: Un agent IA SRE dans le cluster
+search: Agent IA SRE pour les incidents Kubernetes
 status: Réalisé, fiabilité en test
 theme: IA
 benefit: L'objectif : quand un service tombe, un agent trouve la cause et répare lui-même. Pour l'instant, il identifie le problème et propose la solution, sans l'exécuter.

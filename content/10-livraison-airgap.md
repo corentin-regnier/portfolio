@@ -1,5 +1,6 @@
 image: 7-airgap
 title: AIRGAP : livrer sur un site déconnecté
+search: Déploiement air gap Kubernetes : prototype
 status: Prototype
 theme: Sécurité
 benefit: L'objectif : installer et mettre à jour vos applications sur un site sans Internet, avec une livraison vérifiée avant chaque installation.

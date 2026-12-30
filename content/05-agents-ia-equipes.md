@@ -1,5 +1,6 @@
 image: 2-ia
 title: Des agents IA pour les équipes techniques
+search: Encadrer les agents IA des équipes techniques
 status: En service
 theme: IA
 benefit: Vos équipes utilisent l'IA avec des règles communes, et un garde-fou réduit le risque de lecture des mots de passe.

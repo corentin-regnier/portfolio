@@ -1,5 +1,6 @@
 image: 3-scaleway
 title: Un cloud français en plus d'Azure
+search: Cloud français : Scaleway en plus d'Azure
 status: En service, en préproduction
 theme: Cloud
 benefit: Vous pouvez choisir un hébergeur français, avec des données en Europe, et comparer son prix à celui d'Azure.
