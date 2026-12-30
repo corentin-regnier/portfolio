@@ -28,7 +28,7 @@ jobs:
           COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
         run: |
           commitlint() {
-            corepack pnpm --package=@commitlint/cli@21.3.0 --package=@commitlint/config-conventional@21.3.0 dlx commitlint "$@"
+            corepack pnpm@12.31.0 --package=@commitlint/cli@21.3.0 --package=@commitlint/config-conventional@21.3.0 dlx commitlint "$@"
           }
           # After a forced push or on a new branch there is no usable base: check the last commit only.
           if git cat-file -e "$FROM^{commit}" 2>/dev/null; then
