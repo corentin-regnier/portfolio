@@ -59,7 +59,7 @@ lock = (line("M510 320V240A90 90 0 0 1 690 240V320", W, 26) + rect(440, 310, 320
 
 THUMBS = [("1-couts", "Clusters resserrés", tetris), ("2-ia", "Des agents IA cadrés", robot(600, 370, 1.35)),
           ("3-scaleway", "Option cloud français", cloud),
-          ("10-livraison", "Infra sécurisée", lock), ("4-gitops", "GitOps signé", shield),
+          ("10-livraison", "Infra sécurisée", lock), ("4-gitops", "GitOps FluxCD", shield),
           ("5-cve", "CVE critiques", bug), ("6-azure", "Azure privé", hub),
           ("7-airgap", "Livraison AIRGAP", offline), ("8-agent-sre", "Agent IA SRE", pulse),
           ("9-hermes", "Agents IA DevOps", team)]
@@ -75,3 +75,15 @@ for name, label, symbol in THUMBS:
            f'fill="{W}" text-anchor="middle">{escape(label)}</text>{key}</svg>')
     png = resvg_py.svg_to_bytes(svg_string=svg, skip_system_fonts=True, font_files=[str(FONTS / "segoeuib.ttf")])
     (OUT / f"{name}.png").write_bytes(bytes(png))
+
+# Link preview of the site (LinkedIn, Slack...): the icon and the job, no portrait.
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#10161a"/>'
+       '<g transform="translate(90 195) scale(3.75)" fill="none" stroke-width="7" stroke-linecap="round" '
+       'stroke-linejoin="round"><rect x="1" y="1" width="62" height="62" rx="15" fill="#1b2329" stroke="#2d3941" '
+       'stroke-width="1"/><path d="M29 17 44 32 38 38" stroke="#767b7f"/><path d="M14 17 29 32 14 47" stroke="#fff"/>'
+       '<path d="M36 47H50" stroke="#4fd15a"/></g><g font-family="Segoe UI" font-weight="bold">'
+       f'<text x="390" y="270" font-size="76" fill="{W}">Corentin REGNIER</text>'
+       f'<text x="390" y="350" font-size="50" fill="{G}">Architecte cloud et DevOps</text>'
+       f'<text x="390" y="425" font-size="36" fill="{S}">Coûts, Kubernetes, GitOps, agents IA</text></g></svg>')
+png = resvg_py.svg_to_bytes(svg_string=svg, skip_system_fonts=True, font_files=[str(FONTS / "segoeuib.ttf")])
+(OUT.parent / "partage.png").write_bytes(bytes(png))

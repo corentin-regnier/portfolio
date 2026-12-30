@@ -12,6 +12,9 @@ SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 NAME = "Corentin REGNIER"
 
 
+ORIGIN = "https://echowright.github.io"  # link previews need absolute addresses
+
+
 def nbsp(html):
     """French typography: no line break before double punctuation, percent signs or inside quotes."""
     return re.sub(r" ([:;?!%»])", "\u00a0\\1", html).replace("« ", "«\u00a0")
@@ -57,7 +60,7 @@ def icon(path, name=""):
     return f'<svg class="i {name}" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="{path}"/></svg>'
 
 
-def page(path, title, description, main, current=""):
+def page(path, title, description, main, current="", image="partage"):
     up = SITE["path"] if path == "404.html" else "../" * path.count("/")
     links = [("index.html#projets", "Projets", "projets"), ("index.html#services", "Services", "services"),
              ("contact.html", "Contact", "contact")]
@@ -74,6 +77,11 @@ def page(path, title, description, main, current=""):
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{ORIGIN}{SITE["path"]}{"" if path == "index.html" else path}">
+<meta property="og:image" content="{ORIGIN}{SITE["path"]}assets/{image}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="{630 if image == "partage" else 800}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b2329">
 <link rel="icon" href="{up}assets/icon-180.png" type="image/png" sizes="180x180">
 <link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml" sizes="any">
@@ -166,7 +174,7 @@ for i, p in enumerate(projects):
 </div>
 </div>
 <nav class="neighbours" aria-label="Autres projets">{neighbour(projects[i - 1], "Projet précédent")}{neighbour(following, "Projet suivant")}</nav>
-</article>""", "projets")
+</article>""", "projets", f"miniatures/{p['image']}")
 
 # Same figures and same context as in the project pages.
 figures = "\n".join(f'<li class="figure"><a href="projets/{link}.html"><strong>{value}</strong> <b>{benefit}</b> <span>{proof}</span></a></li>'
