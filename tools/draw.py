@@ -27,7 +27,7 @@ VOICE = {
     "5-cve": ("cve --critique --auto-merge", "Une CVE critique n'attend pas la prochaine réunion."),
     "6-azure": ("azure --prive-par-defaut", "Un accès public, ça se décide. Ça ne s'oublie pas."),
     "7-airgap": ("airgap build client.yaml", "Pas d'Internet ? Pas d'excuse."),
-    "8-agent-sre": ("incident --resolve --verifie", "À 3 h du matin, je préfère lire « résolu » que fouiller des journaux."),
+    "8-agent-sre": ("incident --diagnose", "À 3 h du matin, je préfère lire « résolu » que fouiller des journaux."),
     "9-hermes": ("hermes --equipe devops", "Un agent, ça se cadre comme un nouveau collègue : des règles et des accès limités."),
 }
 
@@ -360,12 +360,12 @@ def airgap():
 
 def sre():
     d = Diagram("8-agent-sre", "Un agent IA SRE dans le cluster",
-                "Cible : l'agent intervient seul. En transition, une personne vérifie")
+                "Aujourd'hui, l'agent propose. La cible : il intervient lui-même")
     d.zone(50, 170, 860, 470, "CLUSTER KUBERNETES", MUTED)
     d.box(75, 235, 240, 110, "Alerte", ["Un service va mal"], RED)
     d.box(75, 490, 240, 120, "Services", ["Bases, files, caches,", "réseau, secrets, applis"], GREEN)
     d.arrow((195, 490), (195, 345), color=RED)
-    d.box(385, 235, 230, 375, "Agent SRE", ["Rassemble les indices", "Cherche la cause", "Prépare le remède", "", "Vérifié pendant", "la transition"], AMBER)
+    d.box(385, 235, 230, 375, "Agent SRE", ["Rassemble les indices", "Cherche la cause", "Propose le remède", "", "Lecture seule", "pour l'instant"], AMBER)
     d.arrow((315, 290), (385, 290), color=RED)
     for i, (title, line) in enumerate([("Journaux", "Que dit l'erreur ?"), ("Métriques", "Depuis quand ?"),
                                        ("État du cluster", "Où ça bloque ?")]):
@@ -373,22 +373,23 @@ def sre():
         d.arrow((680, 292 + i * 130), (615, 292 + i * 130), color=MUTED)
     d.box(990, 170, 560, 90, "LLM Gateway (LiteLLM)", ["Un seul accès, modèle interchangeable"], GREEN)
     d.arrow((500, 235), (500, 205), (990, 205), color=GREEN)
-    d.box(990, 290, 560, 110, "Diagnostic et correctif proposé", ["Cause probable, preuves, remède"], AMBER)
+    d.box(990, 290, 560, 110, "Diagnostic et correctif proposé", ["Cause probable, preuves, remède", "Aujourd'hui, l'agent s'arrête ici"], AMBER)
     d.arrow((500, 610), (500, 625), (950, 625), (950, 355), (990, 355))
-    d.box(990, 450, 560, 120, "Vérification humaine (transition)", ["Une personne relit, puis accepte ou refuse",
-                                                 "Le temps de prouver la fiabilité"], AMBER)
-    d.arrow((1270, 400), (1270, 450))
+    d.box(990, 450, 560, 120, "Cible : l'agent intervient", ["Une fois sa fiabilité prouvée",
+                                                 "et dans les limites de son cadre"], AMBER)
+    d.arrow((1270, 400), (1270, 450), dash=True)
     d.box(990, 650, 260, 110, "Commande ciblée", ["Débloque le service"], BLUE)
     d.box(1290, 650, 260, 110, "Correctif durable", ["Modifié dans Git"], GREEN)
-    d.arrow((1120, 570), (1120, 650))
-    d.arrow((1420, 570), (1420, 650), color=GREEN)
-    d.arrow((990, 705), (245, 705), (245, 610))
+    d.arrow((1120, 570), (1120, 650), dash=True)
+    d.arrow((1420, 570), (1420, 650), color=GREEN, dash=True)
+    d.arrow((990, 705), (245, 705), (245, 610), dash=True)
     d.text(620, 742, "Réparer, resynchroniser, relancer", 21, BLUE)
     d.box(1290, 820, 260, 110, "Dépôt Git", ["Correctif fusionné"], GREEN)
-    d.arrow((1420, 760), (1420, 820), color=GREEN)
+    d.arrow((1420, 760), (1420, 820), color=GREEN, dash=True)
     d.box(640, 820, 270, 110, "FluxCD", ["Applique"], GREEN)
-    d.arrow((1290, 875), (910, 875), color=GREEN)
-    d.arrow((640, 875), (145, 875), (145, 610), color=GREEN)
+    d.arrow((1290, 875), (910, 875), color=GREEN, dash=True)
+    d.arrow((640, 875), (145, 875), (145, 610), color=GREEN, dash=True)
+    d.text(190, 800, "Flèches en pointillés : la cible, pas encore active", 21, AMBER, True, "start")
     d.save()
 
 

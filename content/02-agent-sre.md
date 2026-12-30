@@ -1,19 +1,22 @@
 image: 8-agent-sre
 title: Un agent IA SRE dans le cluster
-status: Réalisé, avec approbation humaine
+status: Réalisé, fiabilité en test
 theme: IA
-benefit: L'objectif : quand un service tombe, un agent trouve la cause et répare lui-même. Pour l'instant, une personne vérifie chaque correctif, le temps de prouver que l'agent est fiable.
-summary: Un agent IA cherche la cause d'un incident Kubernetes et prépare le correctif. Une personne le vérifie, étape de transition avant de laisser l'agent intervenir seul.
-alt: Une alerte part d'un service du cluster vers l'agent SRE, qui lit les journaux, les métriques et l'état du cluster, puis propose un diagnostic et un correctif. Pendant l'étape de transition, une personne approuve. Ensuite vient l'action : une commande ciblée, ou un correctif durable dans Git, appliqué par FluxCD.
+benefit: L'objectif : quand un service tombe, un agent trouve la cause et répare lui-même. Pour l'instant, il identifie le problème et propose la solution, sans l'exécuter.
+summary: Un agent IA cherche la cause d'un incident Kubernetes et propose le correctif, sans l'exécuter. La cible : qu'il intervienne lui-même, une fois sa fiabilité prouvée.
+alt: Une alerte part d'un service du cluster vers l'agent SRE, qui lit les journaux, les métriques et l'état du cluster, puis propose un diagnostic et un correctif. Aujourd'hui, l'agent s'arrête là et une personne prend le relais. En pointillés, la cible : l'agent lance une commande ciblée, ou prépare un correctif durable dans Git, appliqué par FluxCD.
 quote: À 3 h du matin, je préfère lire « résolu » que fouiller des journaux.
 tools: Kubernetes, FluxCD, OCI, RBAC, LiteLLM (LLM Gateway), Prometheus, Grafana, Vault
-note: Aujourd'hui, une personne approuve chaque action de l'agent. Je n'ai pas encore de résultats chiffrés à montrer.
+note: Aujourd'hui, l'agent propose et n'exécute rien. Je n'ai pas encore de résultats chiffrés à montrer.
 
 ## Le problème
 Pendant un incident, on perd du temps à rassembler les journaux, les métriques et l'état du cluster. Et le remède est parfois une seule commande, à condition de savoir laquelle.
 
-## Aujourd'hui : il prépare, une personne vérifie
-L'agent rassemble les indices, donne la cause probable et prépare le correctif. Une personne relit, puis approuve ou refuse. Cette étape est transitoire : elle sert à mesurer la fiabilité de l'agent sur de vrais incidents.
+## Aujourd'hui : il propose, une personne décide et applique
+L'agent rassemble les indices, donne la cause probable et propose le correctif. Il n'exécute rien. Cette étape est transitoire, elle sert à tester trois choses :
+- L'identification : a-t-il trouvé le vrai problème ?
+- La résolution : son correctif est-il le bon ?
+- Le comportement : est-il fiable et reste-t-il dans son cadre ?
 
 ## La cible : il intervient lui-même
 Quand ses correctifs auront prouvé leur fiabilité, l'agent pourra les appliquer sans attendre, dans les limites fixées par son cadre.
@@ -35,7 +38,7 @@ Ce sont des exemples types, pas une liste d'incidents déjà traités.
 
 ## Le cadre, tel que je le conçois
 - L'agent est un service du cluster comme un autre, isolé dans son propre espace
-- Pendant la transition, il peut seulement lire tant que personne n'a approuvé, sans accès aux secrets Kubernetes
+- Pendant la transition, il peut seulement lire, sans accès aux secrets Kubernetes
 - Son réseau est fermé par défaut : seuls les services utiles sont joignables
 - Les données sensibles sont masquées avant l'envoi au modèle
 - Les appels passent par une LLM Gateway, avec une clé et un budget plafonné. Le modèle se change dans la configuration.
