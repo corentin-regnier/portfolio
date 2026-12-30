@@ -146,14 +146,19 @@ const toc = $$('.toc a');
 if (toc.length) {
   const heads = toc.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
   // Near the end of the page a section cannot reach the top: the one picked stays current until the reader moves.
-  let picked = heads.findIndex((h) => `#${h.id}` === location.hash);
+  const fromHash = () => heads.findIndex((h) => h.id === decodeURIComponent(location.hash.slice(1)));
+  // After a reload or a return to the page, the browser restores the scroll position: the hash says nothing about it.
+  let picked = performance.getEntriesByType('navigation')[0]?.type === 'navigate' ? fromHash() : -1;
   const mark = () => {
     let at = heads.findLastIndex((h) => h.getBoundingClientRect().top < innerHeight * .35);
     if (scrollY + innerHeight >= root.scrollHeight - 4) at = heads.length - 1;
     if (picked >= 0) at = picked;
     toc.forEach((a, i) => { if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   };
-  toc.forEach((a, i) => a.addEventListener('click', () => { picked = i; mark(); }));
+  toc.forEach((a, i) => a.addEventListener('click', (e) => {
+    if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { picked = i; mark(); }
+  }));
+  addEventListener('hashchange', () => { picked = fromHash(); mark(); });
   const release = () => { picked = -1; };
   for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(type, release, { passive: true });
   addEventListener('scroll', mark, { passive: true }); mark();
