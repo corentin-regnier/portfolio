@@ -1,0 +1,67 @@
+/* Identity in motion: prompt, echo, green cursor. Stops with "reduce motion" (end of file). */
+:root { --ease: cubic-bezier(.2, .8, .2, 1); }
+
+/* ---------- the arrows: a green wave runs through them, and they follow the pointer ---------- */
+.hero-echo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; border-radius: inherit; }
+.hero-echo path { fill: none; stroke: #fff; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; opacity: .06;
+  translate: calc(var(--px, 0) * (var(--n) + 1) * 22px); transition: translate .5s var(--ease);
+  animation: echo-in .9s calc(var(--n) * 90ms) var(--ease) backwards, echo-wave 4.5s calc(1s + var(--n) * .28s) ease-in-out infinite; }
+.hero-echo path:nth-child(1) { --n: 0; } .hero-echo path:nth-child(2) { --n: 1; } .hero-echo path:nth-child(3) { --n: 2; } .hero-echo path:nth-child(4) { --n: 3; }
+@keyframes echo-in { from { opacity: 0; transform: translateX(-70px); } }
+@keyframes echo-wave { 0%, 42%, 100% { stroke: #fff; opacity: .06; transform: none; } 16% { stroke: var(--cursor); opacity: .26; transform: translateX(16px); } }
+
+/* ---------- mark, titles, prompt ---------- */
+.mark-echo { transition: transform .35s var(--ease); } .brand:hover .mark-echo { transform: translateX(5px); } .brand:hover .mark-cursor { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+h1::after { content: ""; display: inline-block; width: .5em; height: .13em; margin-left: .18em; border-radius: 1em; background: var(--accent); animation: blink .9s steps(1) 3; }
+.hero h1::after { background: var(--cursor); }
+.prompt { min-height: 1.6em; } .caret { display: inline-block; width: .55em; height: 1.1em; margin-left: .15em; vertical-align: -.18em; background: var(--cursor); animation: blink 1s steps(1) 12 forwards; }
+
+/* ---------- header stays, reading progress ---------- */
+.top { position: sticky; top: 0; z-index: 10; view-transition-name: top; }
+.progress { position: fixed; z-index: 11; inset: 0 0 auto; height: 3px; background: var(--cursor); transform-origin: 0 0; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) { .progress { animation: grow linear both; animation-timeline: scroll(root); } @keyframes grow { to { transform: none; } } }
+.top nav a { transition: background .15s, color .15s; }
+
+/* ---------- surfaces: a green edge follows the pointer ---------- */
+:is(.panel, .card, .figure, .neighbours > a) { position: relative; transition: transform .25s var(--ease), border-color .15s, box-shadow .25s; }
+@media (hover: hover) {
+  :is(.panel, .card, .figure, .hero, .neighbours > a)::before { content: ""; position: absolute; inset: -1px; z-index: 2; padding: 1.5px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0), var(--cursor), transparent 70%); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  :is(.panel, .card, .figure, .hero, .neighbours > a):hover::before { opacity: 1; }
+  :is(.card, .figure, .neighbours > a):hover { transform: translateY(-4px); box-shadow: 0 14px 34px light-dark(rgb(23 33 58 / .13), rgb(0 0 0 / .45)); }
+  .card img.shot { transition: scale .5s var(--ease); } .card:hover img.shot { scale: 1.05; }
+}
+.button { transition: transform .15s var(--ease), background .15s; } .button:hover { transform: translateY(-2px); } .button:active, .tools-bar button:active, .filters button:active, .copy:active { transform: scale(.95); }
+.go { transition: translate .25s var(--ease); } .card:hover .go { translate: 6px; }
+.photo { transition: rotate .4s var(--ease), scale .4s var(--ease); } .photo:hover { rotate: -2deg; scale: 1.03; }
+#theme .i { transition: rotate .5s var(--ease); } #theme:hover .i { rotate: 40deg; }
+.spark { position: fixed; z-index: 60; width: 12px; height: 4px; margin: -2px 0 0 -6px; border-radius: 2px; background: var(--accent); pointer-events: none; }
+
+/* ---------- first card: the pieces fall into place, again on hover ---------- */
+.piece { animation: fall .75s calc(.15s + var(--n) * .32s) cubic-bezier(.3, 0, .3, 1.12) backwards; }
+.piece:nth-of-type(1) { --n: 0; } .piece:nth-of-type(2) { --n: 1; } .piece:nth-of-type(3) { --n: 2; } .piece:nth-of-type(4) { --n: 3; }
+.wait .piece { animation-play-state: paused; }
+@keyframes fall { from { transform: translateY(-560px); } }
+@media (hover: hover) { .card:hover .piece { animation-name: fall-again; } @keyframes fall-again { from { transform: translateY(-560px); } } }
+
+/* ---------- dialogs ---------- */
+dialog, dialog::backdrop { opacity: 0; transition: opacity .2s, transform .25s var(--ease); } dialog[open], dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open], dialog[open]::backdrop { opacity: 0; } .palette[open] { transform: translateY(-14px); } .zoom[open] { transform: scale(.97); } }
+
+/* ---------- page changes ---------- */
+figure .stage { view-transition-name: picture; } .zoom .stage { view-transition-name: none; }
+::view-transition { background: var(--bg); }
+::view-transition-old(root) { animation: .14s ease-in both page-out; } ::view-transition-new(root) { animation: .32s var(--ease) both page-in; }
+@keyframes page-out { to { opacity: 0; } } @keyframes page-in { from { opacity: 0; transform: translateY(18px); } }
+::view-transition-group(picture) { animation-duration: .45s; animation-timing-function: var(--ease); }
+.theme-swap .top, .theme-swap figure .stage, .sorting figure .stage { view-transition-name: none; }
+.theme-swap::view-transition-old(root), .theme-swap::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.sorting::view-transition-old(root), .sorting::view-transition-new(root) { animation: none; } .sorting::view-transition-group(*) { animation-duration: .4s; animation-timing-function: var(--ease); }
+
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+  .flow, .progress, #still { display: none; }
+}
+@media (max-width: 640px) { .top { position: static; } }

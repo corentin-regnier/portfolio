@@ -1,0 +1,96 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Publishing is manual on purpose: Actions tab, "Run workflow", then tick "publish".
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the site on GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tools/build.py
+      - run: python3 tools/check.py
+
+  # Dependabot security updates only. Routine updates wait for a person.
+  # dependabot.yml puts every version update in the group "routine": any other branch is a security update.
+  # GITHUB_TOKEN cannot merge a change of workflow files, hence a deploy key limited to this repository,
+  # stored as a Dependabot secret. This job runs no third-party action, so that none can read the key.
+  merge-security-update:
+    if: >-
+      github.event_name == 'pull_request' && github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      !startsWith(github.head_ref, 'dependabot/github_actions/routine-')
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    env:
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      REPOSITORY: ${{ github.repository }}
+    steps:
+      - name: Merge, check the result, push
+        env:
+          MERGE_KEY: ${{ secrets.MERGE_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$MERGE_KEY" > "$RUNNER_TEMP/key"
+          unset MERGE_KEY
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts"
+          git clone --quiet "git@github.com:$REPOSITORY.git" site
+          cd site
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --quiet origin "$HEAD_SHA"
+          git merge --no-ff -m "fix(ci): merge security update" "$HEAD_SHA"
+          if git diff --name-only origin/main HEAD | grep -v '^\.github/workflows/'; then
+            echo "Unexpected files changed: a person must review" >&2
+            exit 1
+          fi
+          python3 tools/build.py
+          python3 tools/check.py
+          git push origin HEAD:main
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tools/build.py
+      - name: Check, and refuse fields left to fill
+        run: python3 tools/check.py --publish
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v5.0.1
