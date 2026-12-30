@@ -1,9 +1,9 @@
 image: 4-gitops
 title: Gitless GitOps : des artefacts OCI à la place de Git
-status: GitOps en service, gitless signé en cible
+status: En service, signature en cible
 theme: Sécurité
 benefit: Vos équipes travaillent dans Git. À terme, vos clusters n'en dépendent plus et refusent toute version qui ne vient pas de votre chaîne de livraison.
-summary: Plusieurs clusters pilotés depuis un seul dépôt avec FluxCD. La cible, le gitless GitOps : le cluster ne lit plus Git, mais des artefacts OCI signés.
+summary: Plusieurs clusters pilotés depuis un seul dépôt avec FluxCD. Le gitless GitOps, où le cluster lit des artefacts OCI à la place de Git, est déjà en service sur une plateforme. Prochaine étape : la signature.
 alt: Architecture cible. Un changement est contrôlé et relu dans Git. Le pipeline construit un artefact, le signe et le publie dans un registre OCI. En développement, recette et production, FluxCD vérifie la signature avant d'appliquer. Un artefact inconnu est refusé.
 quote: Mon objectif : pas de signature, pas de déploiement.
 tools: FluxCD, OCIRepository, Cosign, Kubernetes, Helm, Kustomize, Vault, Renovate
@@ -29,7 +29,9 @@ J'ai mené l'étude et corédigé la décision d'architecture : remplacer les so
 - Un artefact non signé, ou signé par un autre dépôt, est refusé.
 
 ## Où ça en est
-Les services sont pilotés par FluxCD. Le passage au gitless GitOps, avec des artefacts signés, est décidé et sera déployé progressivement.
+- Gitless GitOps : déjà en service sur une autre plateforme que le Retail, sans vérification de signature pour l'instant.
+- Retail : les services sont pilotés par FluxCD depuis Git. Le passage aux artefacts OCI est décidé et sera déployé progressivement.
+- Prochaine étape partout : la signature obligatoire.
 
 ## Ce que le GitOps change dans la livraison
 - Sans GitOps, sur d'autres produits Retail : une nouvelle version passe par une demande à l'équipe. Il faut près d'une semaine en valeur médiane, de la demande à la fin, attente et week-ends compris (24 demandes hors production).

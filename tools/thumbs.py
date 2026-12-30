@@ -64,7 +64,7 @@ THUMBS = [("1-couts", "Clusters resserrés", tetris), ("2-ia", "Des agents IA ca
           ("7-airgap", "Livraison AIRGAP", offline), ("8-agent-sre", "Agent IA SRE", pulse),
           ("9-hermes", "Agents IA DevOps", team)]
 KEY = {"10-livraison": "Modèles validés en amont", "1-couts": "Stockage inutile supprimé", "2-ia": "Plus de 150 cas testés", "3-scaleway": "-28 % estimés, petite taille",
-       "4-gitops": "Architecture cible", "5-cve": "Architecture cible", "6-azure": "-45 % de trafic, un cluster",
+       "4-gitops": "Signature en cible", "5-cve": "Architecture cible", "6-azure": "-45 % de trafic, un cluster",
        "8-agent-sre": "Validé par une personne", "9-hermes": "Validés par une personne", "7-airgap": "Prototype testé"}
 for name, label, symbol in THUMBS:
     key = (f'<text x="600" y="735" font-family="Segoe UI" font-weight="bold" font-size="56" fill="{G}" '
