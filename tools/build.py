@@ -196,11 +196,9 @@ for i, p in enumerate(projects):
 figures = "\n".join(f'<li class="figure"><a href="projets/{link}.html"><strong>{value}</strong> <b>{benefit}</b> <span>{proof}</span></a></li>'
                     for value, benefit, proof, link in (
     ('&lt; <span data-count="15">15</span> min', "Pour lancer une version en recette",
-     "Depuis le GitOps, sur les premières versions de deux produits Retail. Sur d'autres, sans GitOps : près d'une semaine par demande, attente comprise.", "gitops-signe"),
-    ('-<span data-count="50">50</span> %', "De temps de résolution d'incident",
-     "Environ, en équipe : 2 h 30 en valeur médiane en 2026, contre 5 h en 2025, en heures ouvrées.", "gitops-signe"),
-    ('<span data-count="100">100</span> %', "De mises en production sans retour arrière en 2026",
-     "En équipe : 77 sur 77, contre 69 sur 73 en 2025.", "gitops-signe"),
+     "Depuis le GitOps, sur les premières versions de deux produits Retail : de la fusion du code au lancement du déploiement.", "gitops-signe"),
+    ('<span data-count="77">77</span> / 77', "Mises en production sans retour arrière en 2026",
+     "En équipe, contre 69 sur 73 en 2025.", "gitops-signe"),
     ('-<span data-count="10">10</span> %', "Sur la facture mensuelle",
      "En équipe : près de 10 % de moins pour une activité Retail, après suppression du stockage inutile.", "couts-kubernetes")))
 themes = list(dict.fromkeys(p["theme"] for p in projects))
