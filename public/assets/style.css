@@ -153,7 +153,7 @@ dialog::backdrop { background: rgb(8 12 15 / .7); }
 .zoom > .button { position: fixed; top: 1rem; left: 1rem; font: inherit; font-weight: 650; cursor: pointer; }
 .toast { position: fixed; z-index: 50; left: 50%; bottom: 1.5rem; max-width: calc(100vw - 2rem); padding: .7rem 1.1rem; border-radius: 10px; background: #2a353d; color: #fff; font-weight: 600; opacity: 0; transform: translate(-50%, 1rem); pointer-events: none; transition: opacity .2s, transform .25s; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
-@media (max-width: 640px) { .tools-bar kbd { display: none; } .top .brand { font-size: .9375rem; } .prompt { font-size: .875rem; } .top nav { order: 3; width: 100%; margin: 0; } }
+@media (max-width: 640px) { .tools-bar kbd { display: none; } .tools-bar { gap: .25rem; } .tools-bar :is(a, button) { padding: 0 .5rem; } .brand { gap: .5rem; } .top .brand { font-size: .9375rem; } .prompt { font-size: .875rem; } .top nav { order: 3; width: 100%; margin: 0; } }
 @media print { .top nav, .tools-bar, .filters, .toc, .neighbours, .flow, #still { display: none; } }
 
 /* contact, legal notice, 404 */
