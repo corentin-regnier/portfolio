@@ -1,9 +1,9 @@
 image: 4-gitops
-title: GitOps : vers la signature obligatoire
-status: En service, signature en cible
+title: Gitless GitOps : des artefacts OCI à la place de Git
+status: GitOps en service, gitless signé en cible
 theme: Sécurité
-benefit: Chaque changement passe par Git. À terme, une version qui ne vient pas de votre chaîne de livraison sera refusée.
-summary: Plusieurs clusters pilotés depuis un seul dépôt avec FluxCD. Prochaine étape : des artefacts signés, vérifiés par chaque cluster.
+benefit: Vos équipes travaillent dans Git, vos clusters n'en dépendent plus. À terme, une version qui ne vient pas de votre chaîne de livraison sera refusée.
+summary: Plusieurs clusters pilotés depuis un seul dépôt avec FluxCD. La cible, le gitless GitOps : le cluster ne lit plus Git, mais des artefacts OCI signés.
 alt: Architecture cible. Un changement est contrôlé et relu dans Git. Le pipeline construit un artefact, le signe et le publie dans un registre OCI. En développement, recette et production, FluxCD vérifie la signature avant d'appliquer. Un artefact inconnu est refusé.
 quote: Mon objectif : pas de signature, pas de déploiement.
 tools: FluxCD, OCIRepository, Cosign, Kubernetes, Helm, Kustomize, Vault, Renovate
@@ -16,6 +16,12 @@ Si un cluster applique tout ce qui arrive dans un dépôt Git, un accès volé �
 - J'ai figé les versions des images par empreinte.
 - J'ai donné à chaque équipe son espace, avec ses droits et ses limites.
 
+## Le gitless GitOps, en clair
+Git reste l'endroit où les équipes écrivent et relisent les changements. Mais le cluster ne s'y connecte plus : il lit un artefact OCI, rangé dans le même type de registre que les images.
+- Le cluster n'a plus besoin d'un accès à Git : un secret de moins à protéger.
+- Si Git est en panne, les clusters peuvent toujours lire leur configuration.
+- La configuration se livre comme une image : une version, une empreinte, une signature.
+
 ## L'architecture cible (schéma)
 J'ai mené l'étude et corédigé la décision d'architecture : remplacer les sources Git par des artefacts OCI signés.
 - Le pipeline construit un artefact immuable, le signe et le publie dans le registre.
@@ -23,7 +29,7 @@ J'ai mené l'étude et corédigé la décision d'architecture : remplacer les so
 - Un artefact non signé, ou signé par un autre dépôt, est refusé.
 
 ## Où ça en est
-Les services sont pilotés par FluxCD. Le passage aux artefacts signés est décidé et sera déployé progressivement.
+Les services sont pilotés par FluxCD. Le passage au gitless GitOps, avec des artefacts signés, est décidé et sera déployé progressivement.
 
 ## Ce que le GitOps change dans la livraison
 - Sans GitOps, sur d'autres produits Retail : une nouvelle version passe par une demande à l'équipe. Il faut près d'une semaine en valeur médiane, de la demande à la fin, attente et week-ends compris (24 demandes hors production).

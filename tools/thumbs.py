@@ -59,7 +59,7 @@ lock = (line("M510 320V240A90 90 0 0 1 690 240V320", W, 26) + rect(440, 310, 320
 
 THUMBS = [("1-couts", "Clusters resserrés", tetris), ("2-ia", "Des agents IA cadrés", robot(600, 370, 1.35)),
           ("3-scaleway", "Option cloud français", cloud),
-          ("10-livraison", "Infra sécurisée", lock), ("4-gitops", "GitOps FluxCD", shield),
+          ("10-livraison", "Infra sécurisée", lock), ("4-gitops", "Gitless GitOps", shield),
           ("5-cve", "CVE critiques", bug), ("6-azure", "Azure privé", hub),
           ("7-airgap", "Livraison AIRGAP", offline), ("8-agent-sre", "Agent IA SRE", pulse),
           ("9-hermes", "Agents IA DevOps", team)]

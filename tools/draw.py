@@ -253,7 +253,7 @@ def livraison():
 
 
 def gitops():
-    d = Diagram("4-gitops", "Vers la signature obligatoire",
+    d = Diagram("4-gitops", "Gitless GitOps",
                 "Architecture cible : FluxCD ne lit plus Git, il lit des artefacts OCI signés")
     d.zone(60, 190, 340, 660, "DÉPÔT GIT", MUTED)
     d.box(90, 255, 280, 130, "Changement", ["Demande de fusion"])
