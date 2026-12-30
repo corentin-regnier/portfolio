@@ -213,7 +213,7 @@ filters = ('<button type="button" aria-pressed="true" data-theme="top">À la une
 
 PERSON = {"@type": "Person", "name": NAME, "jobTitle": "Architecte cloud et DevOps freelance", "url": address("index.html"),
           "image": address("assets/photo.jpg"), "email": f"mailto:{SITE['email']}",
-          "knowsAbout": ["Azure", "Scaleway", "Kubernetes", "Terraform", "DevOps", "GitOps", "FinOps", "Sécurité cloud", "Agents IA"],
+          "knowsAbout": ["Azure", "Scaleway", "Kubernetes", "Terraform", "DevOps", "GitOps", "Sécurité cloud", "Agents IA"],
           "sameAs": [SITE[k] for k in ("linkedin", "malt") if SITE[k]]}
 page("index.html", f"{NAME} | Architecte cloud et DevOps freelance",
      "Architecte cloud et DevOps freelance : facture cloud, sécurité, Kubernetes et agents IA. À distance et autour de Perpignan.",
