@@ -37,10 +37,12 @@ GitHub Pages must be set to the "GitHub Actions" source first.
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org), checked by
 `.github/workflows/commitlint.yml`. A change of text in `content/` is a `feat`, `fix` or `docs` commit: `content:` is not
 an accepted type.
+The check downloads commitlint with `npx`, in a version pinned in the workflow: no bot updates it and its own
+dependencies are not locked. That job has a read-only token and no secret.
 
 ### Security updates
 
-The site has no runtime dependency: only the GitHub Actions of the CI can have a CVE. Dependabot proposes the fix, and
+The site has no runtime dependency. Dependabot watches the GitHub Actions of the CI, proposes the fix, and
 `site.yml` merges it into `main` by itself once the checks pass. Other updates come once a month and wait for a person.
 
 Actions are referenced by exact version, not by SHA, because GitHub raises no alert for a SHA. Only use actions
