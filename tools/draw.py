@@ -27,7 +27,7 @@ VOICE = {
     "5-cve": ("cve --critique --auto-merge", "Une CVE critique n'attend pas la prochaine réunion."),
     "6-azure": ("azure --prive-par-defaut", "Un accès public, ça se décide. Ça ne s'oublie pas."),
     "7-airgap": ("airgap build client.yaml", "Pas d'Internet ? Pas d'excuse."),
-    "8-agent-sre": ("incident --resolve --avec-accord", "À 3 h du matin, je préfère lire « résolu » que fouiller des journaux."),
+    "8-agent-sre": ("incident --resolve --verifie", "À 3 h du matin, je préfère lire « résolu » que fouiller des journaux."),
     "9-hermes": ("hermes --equipe devops", "Un agent, ça se cadre comme un nouveau collègue : des règles et des accès limités."),
 }
 
@@ -360,12 +360,12 @@ def airgap():
 
 def sre():
     d = Diagram("8-agent-sre", "Un agent IA SRE dans le cluster",
-                "L'agent cherche et prépare, une personne approuve avant chaque action")
+                "Cible : l'agent intervient seul. En transition, une personne vérifie")
     d.zone(50, 170, 860, 470, "CLUSTER KUBERNETES", MUTED)
     d.box(75, 235, 240, 110, "Alerte", ["Un service va mal"], RED)
     d.box(75, 490, 240, 120, "Services", ["Bases, files, caches,", "réseau, secrets, applis"], GREEN)
     d.arrow((195, 490), (195, 345), color=RED)
-    d.box(385, 235, 230, 375, "Agent SRE", ["Rassemble les indices", "Cherche la cause", "Prépare le remède", "", "N'agit pas", "sans accord"], AMBER)
+    d.box(385, 235, 230, 375, "Agent SRE", ["Rassemble les indices", "Cherche la cause", "Prépare le remède", "", "Vérifié pendant", "la transition"], AMBER)
     d.arrow((315, 290), (385, 290), color=RED)
     for i, (title, line) in enumerate([("Journaux", "Que dit l'erreur ?"), ("Métriques", "Depuis quand ?"),
                                        ("État du cluster", "Où ça bloque ?")]):
@@ -375,8 +375,8 @@ def sre():
     d.arrow((500, 235), (500, 205), (990, 205), color=GREEN)
     d.box(990, 290, 560, 110, "Diagnostic et correctif proposé", ["Cause probable, preuves, remède"], AMBER)
     d.arrow((500, 610), (500, 625), (950, 625), (950, 355), (990, 355))
-    d.box(990, 450, 560, 120, "Approbation humaine", ["Une personne relit, puis accepte ou refuse",
-                                                 "Sans accord, rien ne change"], AMBER)
+    d.box(990, 450, 560, 120, "Vérification humaine (transition)", ["Une personne relit, puis accepte ou refuse",
+                                                 "Le temps de prouver la fiabilité"], AMBER)
     d.arrow((1270, 400), (1270, 450))
     d.box(990, 650, 260, 110, "Commande ciblée", ["Débloque le service"], BLUE)
     d.box(1290, 650, 260, 110, "Correctif durable", ["Modifié dans Git"], GREEN)

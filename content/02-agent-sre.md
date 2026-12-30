@@ -2,18 +2,21 @@ image: 8-agent-sre
 title: Un agent IA SRE dans le cluster
 status: Réalisé, avec approbation humaine
 theme: IA
-benefit: L'objectif : quand un service tombe, un agent cherche la cause et prépare un correctif. Rien ne change sans l'accord d'une personne.
-summary: Un agent IA cherche la cause d'un incident Kubernetes et prépare le correctif. Une personne approuve avant chaque action.
-alt: Une alerte part d'un service du cluster vers l'agent SRE, qui lit les journaux, les métriques et l'état du cluster, puis propose un diagnostic et un correctif. Une personne approuve. Ensuite seulement vient l'action : une commande ciblée, ou un correctif durable dans Git, appliqué par FluxCD.
+benefit: L'objectif : quand un service tombe, un agent trouve la cause et répare lui-même. Pour l'instant, une personne vérifie chaque correctif, le temps de prouver que l'agent est fiable.
+summary: Un agent IA cherche la cause d'un incident Kubernetes et prépare le correctif. Une personne le vérifie, étape de transition avant de laisser l'agent intervenir seul.
+alt: Une alerte part d'un service du cluster vers l'agent SRE, qui lit les journaux, les métriques et l'état du cluster, puis propose un diagnostic et un correctif. Pendant l'étape de transition, une personne approuve. Ensuite vient l'action : une commande ciblée, ou un correctif durable dans Git, appliqué par FluxCD.
 quote: À 3 h du matin, je préfère lire « résolu » que fouiller des journaux.
 tools: Kubernetes, FluxCD, OCI, RBAC, LiteLLM (LLM Gateway), Prometheus, Grafana, Vault
-note: L'agent n'agit jamais sans l'accord d'une personne. Je n'ai pas encore de résultats chiffrés à montrer.
+note: Aujourd'hui, une personne approuve chaque action de l'agent. Je n'ai pas encore de résultats chiffrés à montrer.
 
 ## Le problème
 Pendant un incident, on perd du temps à rassembler les journaux, les métriques et l'état du cluster. Et le remède est parfois une seule commande, à condition de savoir laquelle.
 
-## Il prépare, une personne approuve
-L'agent rassemble les indices, donne la cause probable et prépare le correctif. Une personne relit, puis approuve ou refuse. Sans son accord, rien ne change dans le cluster.
+## Aujourd'hui : il prépare, une personne vérifie
+L'agent rassemble les indices, donne la cause probable et prépare le correctif. Une personne relit, puis approuve ou refuse. Cette étape est transitoire : elle sert à mesurer la fiabilité de l'agent sur de vrais incidents.
+
+## La cible : il intervient lui-même
+Quand ses correctifs auront prouvé leur fiabilité, l'agent pourra les appliquer sans attendre, dans les limites fixées par son cadre.
 
 ## Deux façons de réparer
 - Une commande ciblée, quand il faut débloquer un service tout de suite
@@ -32,13 +35,13 @@ Ce sont des exemples types, pas une liste d'incidents déjà traités.
 
 ## Le cadre, tel que je le conçois
 - L'agent est un service du cluster comme un autre, isolé dans son propre espace
-- Sans approbation, il peut seulement lire, sans accès aux secrets Kubernetes
+- Pendant la transition, il peut seulement lire tant que personne n'a approuvé, sans accès aux secrets Kubernetes
 - Son réseau est fermé par défaut : seuls les services utiles sont joignables
 - Les données sensibles sont masquées avant l'envoi au modèle
 - Les appels passent par une LLM Gateway, avec une clé et un budget plafonné. Le modèle se change dans la configuration.
 
-## Pourquoi pas tout automatique
-Une erreur en production coûte plus cher que quelques minutes de relecture. L'agent fait gagner du temps sur la recherche de la cause, et la décision reste humaine.
+## Pourquoi cette étape de transition
+Une erreur en production coûte plus cher que quelques minutes de relecture. L'agent fait déjà la recherche de la cause, et l'autonomie viendra avec les preuves.
 
 ## Ce que je mesurerai
 La part de correctifs proposés qui étaient justes, le temps de résolution avant et après, et le coût d'IA par incident.
